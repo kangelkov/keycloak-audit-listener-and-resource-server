@@ -1,0 +1,22 @@
+# docker-compose.yml
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    command:
+      [
+        "start-dev",
+        "--http-port=8180",
+        "--hostname=localhost",
+        "--spi-events-listener-audit-listener-enabled=true",
+        "--spi-events-listener-audit-listener-log-dir=/opt/keycloak/data/log/audit",
+        "--spi-events-listener-audit-listener-level=WARN",
+        "--spi-realm-restapi-extension-audit-logs-log-dir=/opt/keycloak/data/log/audit"
+      ]
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    volumes:
+      - ./keycloak-providers:/opt/keycloak/providers
+      - ./keycloak-data:/opt/keycloak/data
+    ports:
+      - "8180:8180"
